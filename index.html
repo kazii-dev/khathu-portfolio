@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Khathu Ramagoma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+/* VOICE: a talent scout's match-day dossier. Confident, playful, specific.
+   IDEA: the page is a football match night: team sheet, big signings, tactics board, VAR, transfer history, full time.
+   PICTURE: a player card with Khathu's photo on a floodlit, mown pitch; a chalk tactics board drawing the senior-search playbook.
+   COLOUR and TYPE: mown pitch green dominant, chalk white support, kit coral accent; Big Shoulders Display (stadium signage) + Hanken Grotesk.
+   LAYOUT: full-width pitch bands with chalk touchlines; a match clock counts 0' to 90' as you scroll. One look in both themes (night match). */
+:root{color-scheme:dark;
+  --pitch:#0F4D32;--pitch2:#125A3A;--deep:#0A3523;--night:#07251A;
+  --chalk:#F4F7F2;--dim:#B9D2C3;--coral:#FF5C3B;--gold:#FFD166;
+  --display:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;
+  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--night);color:var(--chalk);font:400 17px/1.6 var(--body);overflow-x:clip}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+a{color:var(--gold)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+.band{padding-block:clamp(48px,8vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));
+  background:repeating-linear-gradient(90deg,var(--pitch) 0 120px,var(--pitch2) 120px 240px)}
+.band.dark{background:repeating-linear-gradient(90deg,var(--deep) 0 120px,#0C3B27 120px 240px)}
+.band.night{background:var(--night)}
+.in{max-width:1280px;margin:0 auto;display:grid;gap:clamp(24px,4vw,40px)}
+.touch{border-left:3px solid rgba(244,247,242,.75);padding-left:clamp(16px,3vw,32px);display:grid;gap:clamp(20px,3.5vw,32px)}
+
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;margin:0;text-wrap:balance;line-height:.92}
+h1{font-weight:900;font-size:clamp(56px,12vw,150px);line-height:.82}
+@media (min-width:821px){h1{font-size:clamp(56px,7.6vw,132px)}}
+h2{font-weight:900;font-size:clamp(44px,7vw,84px);max-width:15ch}
+h3{font-weight:800;font-size:clamp(26px,3vw,32px);line-height:1}
+p{margin:0;max-width:62ch}
+.lede{font-size:clamp(18px,2.2vw,22px);line-height:1.45;max-width:44ch}
+.min{display:inline-flex;align-items:center;gap:10px;justify-self:start;font:700 15px/1 var(--body);color:var(--night);background:var(--chalk);padding:8px 12px 8px 10px;border-radius:2px}
+.min b{font:900 22px/1 var(--display);color:var(--coral)}
+.note{font-size:14px;color:var(--dim)}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero-txt{display:grid;gap:26px}
+.hero h1 span{display:block}
+.hero h1 span+span{color:var(--chalk);-webkit-text-stroke:2px var(--chalk);color:transparent}
+.pos{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.pos li{font:600 15px/1 var(--body);padding:10px 12px;border:2px solid rgba(244,247,242,.6);border-radius:2px}
+.pos li.hot{background:var(--coral);border-color:var(--coral);color:var(--night)}
+.card{justify-self:center;width:min(330px,82vw);background:linear-gradient(160deg,#FFE29A,var(--gold) 45%,#E9A93A);color:var(--night);
+  padding:18px 18px 20px;border-radius:18px 18px 40px 40px;box-shadow:0 26px 60px rgba(0,0,0,.45),inset 0 0 0 3px rgba(255,255,255,.45);
+  display:grid;gap:12px;transform:rotate(3deg);transition:transform .4s cubic-bezier(.2,.8,.2,1);animation:in .9s cubic-bezier(.2,.8,.2,1) both}
+.card:hover{transform:rotate(0) translateY(-6px)}
+@keyframes in{from{transform:rotate(14deg) translateY(40px);opacity:.2}}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start}
+.ovr{font:900 64px/.8 var(--display)}
+.ovr small{display:block;font:700 14px/1.2 var(--body);margin-top:6px}
+.card img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 8%;border-radius:10px;background:var(--night)}
+.card .nm{font:900 34px/.9 var(--display);text-transform:uppercase;text-align:center;border-bottom:2px solid rgba(7,37,26,.35);padding-bottom:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;list-style:none;margin:0;padding:0;font:600 15px/1.2 var(--body)}
+.stats li{display:flex;justify-content:space-between;gap:8px}
+.stats b{font:900 22px/1 var(--display)}
+.card .fine{font-size:13px;text-align:center;opacity:.8}
+@media (max-width:820px){.hero{grid-template-columns:1fr}.card{transform:rotate(-2deg)}}
+
+/* Team sheet */
+.sheet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px solid var(--chalk)}
+.st{padding:22px 18px 24px 0;border-bottom:1px solid rgba(244,247,242,.35);display:grid;gap:6px;align-content:start}
+.st:not(:nth-child(3n+1)){padding-left:18px;border-left:1px solid rgba(244,247,242,.35)}
+.st b{font:900 clamp(56px,8vw,96px)/.85 var(--display);font-variant-numeric:tabular-nums}
+.st b s{font-size:.5em;opacity:.5;margin-right:4px;text-decoration-thickness:4px}
+.st span{font-weight:600;max-width:26ch}
+@media (max-width:700px){.sheet{grid-template-columns:1fr 1fr}.st:not(:nth-child(3n+1)){padding-left:0;border-left:0}.st:nth-child(even){padding-left:16px;border-left:1px solid rgba(244,247,242,.35)}}
+
+/* Signings */
+.signings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.sig{background:var(--chalk);color:var(--night);padding:clamp(20px,3vw,28px);display:grid;gap:12px;align-content:start;border-radius:3px;position:relative}
+.sig .lbl{justify-self:start;font:700 14px/1 var(--body);background:var(--night);color:var(--gold);padding:7px 10px;border-radius:2px}
+.sig p{color:#1D3A2C}
+.sig .res{font:800 20px/1.2 var(--display);text-transform:uppercase;color:var(--coral);letter-spacing:.01em}
+@media (max-width:760px){.signings{grid-template-columns:1fr}}
+.boardlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 32px;border-top:3px solid var(--chalk)}
+.boardlist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(244,247,242,.3)}
+.boardlist b{font:800 22px/1.1 var(--display);text-transform:uppercase}
+.boardlist span{color:var(--gold);font-weight:600;font-size:15px;white-space:nowrap}
+.boardlist small{grid-column:1/-1;color:var(--dim);font-size:15px}
+
+/* Tactics board */
+.board{position:relative;background:#0B3A26;border:3px solid var(--chalk);border-radius:4px;aspect-ratio:16/8;width:100%}
+.board svg{position:absolute;inset:0;width:100%;height:100%}
+.moves{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;list-style:none;margin:0;padding:0}
+.moves li{display:grid;gap:6px;align-content:start;border-top:3px solid var(--coral);padding-top:12px}
+.moves h3{font-size:26px}
+@media (max-width:900px){.moves{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.moves{grid-template-columns:1fr}.board{aspect-ratio:4/3}}
+
+/* Two-col bits */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media (max-width:820px){.split{grid-template-columns:1fr}}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.ticks li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
+.ticks li::before{content:"";width:22px;height:22px;margin-top:3px;border-radius:50%;border:3px solid var(--gold)}
+
+/* VAR */
+.var{background:var(--chalk);color:var(--night);padding:clamp(20px,3vw,30px);border-radius:3px;display:grid;gap:14px}
+.var .row{display:grid;grid-template-columns:7.5em 1fr;gap:12px;align-items:center;font-weight:600}
+.var .bar{height:40px;background:#DCE7DF;border-radius:2px}
+.var .fill{height:100%;display:flex;align-items:center;justify-content:flex-end;padding-right:12px;font:900 22px/1 var(--display);white-space:nowrap}
+.var .b1{width:100%;background:#A9BFB1}
+.var .b2{width:48.9%;background:var(--coral);color:var(--night)}
+.verdict{font:900 clamp(28px,4vw,40px)/1 var(--display);text-transform:uppercase}
+
+/* Away grounds */
+.grounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.gr{border:2px solid rgba(244,247,242,.55);border-radius:3px;padding:18px;display:grid;gap:8px;align-content:start;transition:transform .2s,background .2s}
+.gr:hover{transform:translateY(-4px);background:rgba(244,247,242,.06)}
+.gr h3{font-size:clamp(22px,2vw,26px);overflow-wrap:anywhere}
+.gr .kit{width:38px;height:38px;border-radius:8px 8px 4px 4px;clip-path:polygon(25% 0,75% 0,100% 20%,85% 38%,85% 100%,15% 100%,15% 38%,0 20%)}
+.flags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.flags li{font:700 15px/1 var(--body);padding:10px 12px;background:var(--chalk);color:var(--night);border-radius:2px}
+.flags li.more{background:transparent;color:var(--gold);border:2px dashed var(--gold)}
+
+/* Off the pitch */
+.vent{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.v{border:3px solid var(--gold);border-radius:3px;padding:clamp(20px,3vw,28px);display:grid;gap:10px;align-content:start}
+.v h3{font-size:clamp(40px,6vw,60px)}
+.v .lbl{color:var(--gold);font-weight:700}
+@media (max-width:700px){.vent{grid-template-columns:1fr}}
+
+/* Transfer history */
+.tx{width:100%;border-collapse:collapse;font-size:16px}
+.tx th{text-align:left;font:700 14px/1.2 var(--body);color:var(--dim);padding:0 12px 10px 0;border-bottom:3px solid var(--chalk)}
+.tx td{padding:14px 12px 14px 0;border-bottom:1px solid rgba(244,247,242,.25);vertical-align:top}
+.tx td:first-child{font:800 20px/1.1 var(--display);text-transform:uppercase;white-space:nowrap}
+.tx td.fee{color:var(--gold);font-weight:600;white-space:nowrap}
+.kitbag{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.kitbag li{font:600 15px/1 var(--body);padding:9px 11px;border:1.5px solid rgba(244,247,242,.45);border-radius:2px}
+
+/* Full time */
+.ft{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);align-items:end}
+.ft img{display:block;width:100%;height:auto;max-width:440px;aspect-ratio:2/3;object-fit:cover;object-position:50% 20%;
+  -webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent);mask-image:linear-gradient(to bottom,#000 72%,transparent)}
+.ft-txt{display:grid;gap:22px;padding-bottom:24px}
+.ft h2{font-size:clamp(64px,11vw,140px)}
+@media (max-width:760px){.ft{grid-template-columns:1fr}.ft img{max-width:320px}}
+.end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:14px;color:var(--dim);border-top:1px solid rgba(244,247,242,.25);padding-top:20px}
+
+/* Fixture nav */
+.nav{position:relative;z-index:8;background:var(--night);border-bottom:2px solid rgba(244,247,242,.2);
+  padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.nav .in{display:flex;align-items:center;gap:20px;overflow-x:auto;scrollbar-width:none}
+.nav .in::-webkit-scrollbar{display:none}
+.nav strong{font:900 22px/1 var(--display);text-transform:uppercase;white-space:nowrap;padding-block:14px}
+.nav ul{display:flex;gap:2px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav a{display:block;white-space:nowrap;color:var(--chalk);text-decoration:none;font-weight:600;font-size:15px;padding:14px 12px;border-bottom:3px solid transparent}
+.nav a:hover,.nav a.on{border-bottom-color:var(--coral);color:var(--gold)}
+@media (min-width:900px){.nav{position:sticky;top:env(safe-area-inset-top,0px)}html{scroll-padding-top:72px}}
+@media (max-width:899px){.nav strong{display:none}.nav ul{margin-left:0}}
+
+/* Match clock */
+.clock{position:fixed;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;
+  display:flex;align-items:center;gap:10px;background:var(--night);border:2px solid var(--chalk);border-radius:3px;padding:8px 12px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.clock .dot{width:10px;height:10px;border-radius:50%;background:var(--coral);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.clock b{font:900 26px/1 var(--display);font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
+.clock span{font-size:13px;color:var(--dim)}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Sections"><div class="in"><strong>Khathu R.</strong><ul>
+<li><a href="#signings">Big hires</a></li><li><a href="#tactics">Playbook</a></li><li><a href="#player-coach">Player-coach</a></li><li><a href="#var">Data</a></li><li><a href="#any-ground">Range</a></li><li><a href="#off-the-pitch">Tech</a></li><li><a href="#transfers">Career</a></li><li><a href="#full-time">Full time</a></li>
+</ul></div></nav>
+
+<!-- KICK-OFF -->
+<header class="band" id="kick-off">
+  <div class="in"><div class="touch">
+    <span class="min"><b>0'</b> Kick-off</span>
+    <div class="hero">
+      <div class="hero-txt">
+        <h1><span>Khathu</span><span>Ramagoma</span></h1>
+        <p class="lede">Senior talent acquisition. I scout the leaders, specialists and business-critical hires a company can't afford to miss, in whatever market they happen to be.</p>
+        <ul class="pos" aria-label="What I hire">
+          <li class="hot">GM &amp; Director level</li><li>Sales &amp; business development</li><li>Commercial</li><li>Operations</li><li>Scarce specialists</li><li>Confidential searches</li>
+        </ul>
+      </div>
+      <figure class="card" style="margin:0">
+        <div class="card-top"><div class="ovr">91<small>Talent scout</small></div><div class="ovr" style="text-align:right">TA<small>Johannesburg · remote</small></div></div>
+        <img src="khathu-smile.jpg" alt="Khathu smiling in a black jacket, hands in pockets" width="720" height="1080">
+        <div class="nm">Khathu R.</div>
+        <ul class="stats">
+          <li>Sourcing <b>93</b></li><li>Closing <b>90</b></li>
+          <li>Stakeholders <b>91</b></li><li>Data <b>94</b></li>
+          <li>Coaching <b>88</b></li><li>Range <b>95</b></li>
+        </ul>
+        <figcaption class="fine">Ratings self-assessed. Scouts welcome to verify.</figcaption>
+      </figure>
+    </div>
+  </div></div>
+</header>
+
+<!-- TEAM SHEET -->
+<section class="band dark" id="team-sheet">
+  <div class="in"><div class="touch">
+    <span class="min"><b>8'</b> Team sheet</span>
+    <h2>The numbers before the whistle</h2>
+    <div class="sheet">
+      <div class="st"><b>3</b><span>Continents hired across: Africa, Europe and Asia</span></div>
+      <div class="st"><b>13</b><span>Countries in my current regional remit</span></div>
+      <div class="st"><b><s>90</s>44</b><span>Days to fill a role, before and after</span></div>
+      <div class="st"><b>300+</b><span>People led by one business line manager I hired</span></div>
+      <div class="st"><b>2</b><span>Recruitment Coordinators I lead and coach</span></div>
+      <div class="st"><b>5+</b><span>Years in HR and talent acquisition</span></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- BIG SIGNINGS -->
+<section class="band" id="signings">
+  <div class="in"><div class="touch">
+    <span class="min"><b>23'</b> Big-match hires</span>
+    <h2>The searches that mattered most</h2>
+    <p class="lede">General managers, directors and the commercial leaders who run whole business lines. These are the searches I'm trusted with.</p>
+    <div class="signings">
+      <article class="sig"><span class="lbl">Epiroc · Southern Africa</span><h3>Business Line Manager, Parts &amp; Services</h3><p>The leader of a regional business line with a team of more than 300 people. A search where the wrong hire would be felt across every branch and customer in the region.</p><p class="res">300+ people under one hire</p></article>
+      <article class="sig"><span class="lbl">Epiroc · manufacturing entity, South Africa</span><h3>General Manager &amp; Production Manager</h3><p>The top job at Epiroc's South African manufacturing business, and the Production Manager who runs the floor beneath it. Two connected leadership hires that had to work as a pair.</p><p class="res">The full leadership line, top to floor</p></article>
+      <article class="sig"><span class="lbl">Epiroc · Australian entity, Africa focus</span><h3>Business Development Manager</h3><p>A commercial growth role for an Australian business owned by Epiroc, focused on winning in Africa. Hiring across borders for someone who could open markets.</p><p class="res">Cross-border commercial search</p></article>
+      <article class="sig"><span class="lbl">Quantanite · repeat mandate</span><h3>Director of Operations</h3><p>A director-level search I ran several times for a global outsourcing business, plus the operations and contact-centre leadership beneath it.</p><p class="res">Trusted with it again and again</p></article>
+    </div>
+    <h3>The rest of the signings board</h3>
+    <ul class="boardlist">
+      <li><b>Sales Managers</b><span>Several</span><small>Epiroc commercial teams</small></li>
+      <li><b>Operations Managers</b><span>Multiple</span><small>Quantanite, international delivery</small></li>
+      <li><b>Call Centre Managers</b><span>Multiple</span><small>Quantanite contact centres</small></li>
+      <li><b>Contracts Manager</b><span>Accepted</span><small>Lead hire for a newly won site contract</small></li>
+      <li><b>Automation Product Specialist</b><span>Scarce skill</span><small>Mapped a tiny market and built an internal route</small></li>
+      <li><b>Support functions</b><span>Led</span><small>Quantanite recruitment for support roles</small></li>
+    </ul>
+  </div></div>
+</section>
+
+<!-- TACTICS -->
+<section class="band dark" id="tactics">
+  <div class="in"><div class="touch">
+    <span class="min"><b>38'</b> Tactics board</span>
+    <h2>How I run a senior search</h2>
+    <div class="board"><svg id="pitch" viewBox="0 0 800 400" preserveAspectRatio="none" aria-label="A pitch drawing showing a search moving from brief to signed offer in five passes"></svg></div>
+    <ul class="moves">
+      <li><h3>Brief</h3><p>Turn the business problem into a scorecard: scope, seniority, location, pay and how we'll assess. I'll challenge the brief if the market says it's wrong.</p></li>
+      <li><h3>Map</h3><p>Talent mapping and Boolean searches across LinkedIn Recruiter and local boards to find who's out there, including people not looking.</p></li>
+      <li><h3>Approach</h3><p>Personal, discreet outreach. Senior people making confidential moves get a process that protects them.</p></li>
+      <li><h3>Calibrate</h3><p>Kick-offs, calibration sessions and structured assessment with Criteria and Predictive Index, so decisions rest on evidence.</p></li>
+      <li><h3>Close</h3><p>Offers, counter-offers and background checks handled end to end. A law degree helps when the terms get technical.</p></li>
+    </ul>
+  </div></div>
+</section>
+
+<!-- HALF TIME: PLAYER-COACH -->
+<section class="band night" id="player-coach">
+  <div class="in"><div class="touch">
+    <span class="min"><b>45'</b> Half-time team talk</span>
+    <div class="split">
+      <div style="display:grid;gap:22px">
+        <h2>Player and coach</h2>
+        <p class="lede">I carry my own portfolio of searches and lead two Recruitment Coordinators at the same time. The team gets better when the person running the hardest searches also shows how it's done.</p>
+      </div>
+      <ul class="ticks">
+        <li><span><b>Coaching in the work.</b> Search reviews, candidate calibration and stakeholder conversations, side by side with my coordinators.</span></li>
+        <li><span><b>Tools the team keeps.</b> Requisition trackers with priority and ageing flags, a standard advert framework and status decks others can run without me.</span></li>
+        <li><span><b>Unsticking stalled searches.</b> Rebuilding the brief, re-mapping the market or opening a second route, such as internal mobility or trade testing.</span></li>
+        <li><span><b>Pools before need.</b> A regional technician pool audited from 120 profiles to 79 qualified, reachable people, so the next search starts with a shortlist.</span></li>
+      </ul>
+    </div>
+  </div></div>
+</section>
+
+<!-- VAR -->
+<section class="band" id="var">
+  <div class="in"><div class="touch">
+    <span class="min"><b>61'</b> VAR check</span>
+    <div class="split">
+      <div style="display:grid;gap:22px">
+        <h2>Every call reviewed against the data</h2>
+        <p class="lede">I turn raw ATS exports into trackers, dashboards and leadership decks, then use them to flag risk early: ageing roles, stalled stages, offers at risk.</p>
+        <p>Comfortable in SAP SuccessFactors, BambooHR and LinkedIn Recruiter, and quick to pick up any new system. Technology is a strength, not a hurdle.</p>
+      </div>
+      <div class="var" role="img" aria-label="Average time to fill: about 90 days at baseline, about 44 days in Q3 to Q4 2025">
+        <strong>Average time to fill</strong>
+        <div class="row"><span>Baseline</span><div class="bar"><div class="fill b1">~90 days</div></div></div>
+        <div class="row"><span>Q3–Q4 2025</span><div class="bar"><div class="fill b2">~44</div></div></div>
+        <p class="verdict">Decision: 46 days back, per hire.</p>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- AWAY GROUNDS -->
+<section class="band dark" id="any-ground">
+  <div class="in"><div class="touch">
+    <span class="min"><b>72'</b> Away fixtures</span>
+    <h2>Any league, any ground</h2>
+    <p class="lede">Every few years I've hired in a different industry. I learn a new function and talent market quickly, and the method comes with me.</p>
+    <div class="grounds">
+      <div class="gr"><span class="kit" style="background:var(--gold)"></span><h3>Industrial &amp; engineering</h3><p>A global equipment group: leadership, specialist and service hires across 13 Sub-Saharan African countries.</p></div>
+      <div class="gr"><span class="kit" style="background:var(--coral)"></span><h3>Global outsourcing</h3><p>Customer and business services hiring for South Africa, the UK and India.</p></div>
+      <div class="gr"><span class="kit" style="background:#7FC8F8"></span><h3>Manufacturing</h3><p>The full people function inside a working foundry, from HR administration to Human Capital Officer.</p></div>
+      <div class="gr"><span class="kit" style="background:var(--chalk)"></span><h3>HR tech</h3><p>Founder of Kazii, a job-matching platform built for South African job seekers.</p></div>
+    </div>
+    <ul class="flags" aria-label="Markets hired into">
+      <li>South Africa</li><li>United Kingdom</li><li>India</li><li class="more">+ 12 more Sub-Saharan African countries</li>
+    </ul>
+  </div></div>
+</section>
+
+<!-- OFF THE PITCH -->
+<section class="band night" id="off-the-pitch">
+  <div class="in"><div class="touch">
+    <span class="min"><b>80'</b> Off the pitch</span>
+    <div class="split">
+      <div style="display:grid;gap:22px">
+        <h2>Tech-fluent enough to build it</h2>
+        <p class="lede">I'm so comfortable with technology that I built a product of my own.</p>
+      </div>
+      <article class="v"><span class="lbl">Founder · Kazii Technologies</span><h3>Kazii</h3><p>A platform that pulls live vacancies from South Africa's major job boards, matches them to candidates automatically, then applies on the candidate's behalf. I designed and built it myself.</p></article>
+    </div>
+  </div></div>
+</section>
+
+<!-- TRANSFER HISTORY -->
+<section class="band dark" id="transfers">
+  <div class="in"><div class="touch">
+    <span class="min"><b>86'</b> Transfer history</span>
+    <h2>Clubs and caps</h2>
+    <div style="overflow-x:auto">
+      <table class="tx">
+        <thead><tr><th>Club</th><th>Role</th><th>Seasons</th><th>Fee</th></tr></thead>
+        <tbody>
+          <tr><td>Epiroc</td><td>Regional Talent Acquisition Specialist, Regional Centre of Excellence for Sub-Saharan Africa</td><td>Dec 2024 – now</td><td class="fee">Undisclosed</td></tr>
+          <tr><td>Quantanite</td><td>Talent Acquisition / Recruitment Partner, hiring for South Africa, UK and India</td><td>Dec 2023 – Nov 2024</td><td class="fee">Undisclosed</td></tr>
+          <tr><td>Duvha Foundry</td><td>Human Capital Officer</td><td>Jan 2022 – Nov 2023</td><td class="fee">Academy graduate</td></tr>
+          <tr><td>Duvha Foundry</td><td>HR Administrator</td><td>Mar 2021 – Dec 2021</td><td class="fee">Debut</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="split">
+      <div style="display:grid;gap:10px"><h3>Coaching badges</h3><p>BCom in Law, HR major (Eduvos, NQF 7) · HR Management Certificate (Unicollege) · Strategic Talent Acquisition, AIHR Academy, in progress</p></div>
+      <div style="display:grid;gap:10px"><h3>Kit bag</h3><ul class="kitbag"><li>LinkedIn Recruiter</li><li>SAP SuccessFactors</li><li>BambooHR</li><li>PNet</li><li>Criteria Corp</li><li>Predictive Index</li><li>Dots Africa</li><li>AI-built dashboards</li></ul></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- FULL TIME -->
+<section class="band night" id="full-time">
+  <div class="in"><div class="touch">
+    <span class="min"><b>90'</b> Full time</span>
+    <div class="ft">
+      <img src="khathu-arms.jpg" alt="Khathu with arms crossed against a dark blue backdrop" width="1000" height="1500" >
+      <div class="ft-txt">
+        <h2>Your pick.</h2>
+        <p class="lede">If your hardest senior searches need someone who can scout any market, coach the team and back every call with data, I'm ready to sign.</p>
+        <p class="note">Based in Johannesburg, South Africa. Open to remote roles across EMEA.</p>
+      </div>
+    </div>
+    <div class="end"><span>Khathutshelo Thalukanyo Ramagoma</span><span>No referees were harmed in the making of this page</span></div>
+  </div></div>
+</section>
+
+<div class="clock" aria-hidden="true"><span class="dot"></span><b id="min">0'</b><span>Live</span></div>
+
+<script>
+{
+  const s=document.getElementById('pitch');
+  const L='stroke="rgba(244,247,242,.7)" stroke-width="2" fill="none"';
+  const pts=[[90,300],[230,110],[390,270],[540,120],[690,200]];
+  const names=['Brief','Map','Approach','Calibrate','Close'];
+  let h=`<rect x="10" y="10" width="780" height="380" ${L}/><line x1="400" y1="10" x2="400" y2="390" ${L}/><circle cx="400" cy="200" r="52" ${L}/>
+  <rect x="10" y="110" width="90" height="180" ${L}/><rect x="700" y="110" width="90" height="180" ${L}/><rect x="780" y="165" width="10" height="70" fill="rgba(244,247,242,.85)"/>`;
+  for(let i=0;i<pts.length-1;i++){const[a,b]=pts[i],[c,d]=pts[i+1];h+=`<path d="M${a} ${b} Q${(a+c)/2} ${Math.min(b,d)-60} ${c} ${d}" stroke="#FFD166" stroke-width="3" stroke-dasharray="9 8" fill="none"/>`}
+  h+=`<path d="M690 200 L784 200" stroke="#FF5C3B" stroke-width="4" fill="none"/><circle cx="784" cy="200" r="7" fill="#F4F7F2"/>`;
+  pts.forEach(([x,y],i)=>{h+=`<circle cx="${x}" cy="${y}" r="20" fill="#FF5C3B" stroke="#F4F7F2" stroke-width="3"/><text x="${x}" y="${y+7}" text-anchor="middle" font-family="Big Shoulders Display, Impact, sans-serif" font-weight="900" font-size="20" fill="#07251A">${i+1}</text><text x="${x}" y="${y+(y>200?44:-30)}" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-weight="700" font-size="17" fill="#F4F7F2">${names[i]}</text>`});
+  h+=`<text x="760" y="140" text-anchor="end" font-family="Hanken Grotesk, sans-serif" font-weight="700" font-size="16" fill="#FFD166">Signed</text>`;
+  s.innerHTML=h;
+
+  const out=document.getElementById('min');let t=false;
+  const upd=()=>{const m=document.documentElement.scrollHeight-innerHeight;const f=m>0?Math.min(1,Math.max(0,scrollY/m)):0;out.textContent=Math.round(f*90)+"'";t=false};
+  const links=[...document.querySelectorAll('.nav a')];
+  const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}}},{rootMargin:'-45% 0px -50% 0px'});
+  links.forEach(l=>{const t=document.querySelector(l.getAttribute('href'));if(t)io.observe(t)});
+  addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(upd)}},{passive:true});upd();
+}
+</script>
+</body>
+</html>

@@ -177,6 +177,14 @@ p{margin:0;max-width:62ch}
 @media (max-width:860px){.report{grid-template-columns:1fr}}
 @media (max-width:480px){.tl li{grid-template-columns:52px minmax(0,1fr)}.tl .m{font-size:30px}}
 
+/* Personal welcome banner (shown only for #company links) */
+.hello{background:var(--coral);color:var(--night);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.hello .in{display:flex;align-items:center;gap:16px;padding-block:14px}
+.hello p{margin:0;font-weight:600;font-size:16px;flex:1}
+.hello b{font:900 22px/1 var(--display);text-transform:uppercase;margin-right:6px}
+.hello button{flex:none;min-width:44px;min-height:44px;border:2px solid var(--night);background:transparent;color:var(--night);font:700 15px/1 var(--body);border-radius:2px;cursor:pointer;padding:0 12px}
+.hello button:hover{background:var(--night);color:var(--coral)}
+
 /* Fixture nav */
 .nav{position:relative;z-index:8;background:var(--night);border-bottom:2px solid rgba(244,247,242,.2);
   padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
@@ -200,6 +208,7 @@ p{margin:0;max-width:62ch}
 </style>
 </head>
 <body>
+<div class="hello" id="hello" hidden><div class="in"><p><b id="hello-name"></b><span id="hello-msg"></span></p><button type="button" id="hello-x" aria-label="Close message">Close</button></div></div>
 <nav class="nav" aria-label="Sections"><div class="in"><strong>Khathu R.</strong><ul>
 <li><a href="#signings">Big hires</a></li><li><a href="#match-report">Case study</a></li><li><a href="#tactics">Playbook</a></li><li><a href="#player-coach">Player-coach</a></li><li><a href="#var">Data</a></li><li><a href="#any-ground">Range</a></li><li><a href="#off-the-pitch">Tech</a></li><li><a href="#transfers">Career</a></li><li><a href="#full-time">Full time</a></li>
 </ul></div></nav>
@@ -440,6 +449,15 @@ p{margin:0;max-width:62ch}
 <div class="clock" aria-hidden="true"><span class="dot"></span><b id="min">0'</b><span>Live</span></div>
 
 <script>
+{
+  const greet={
+    sporty:{name:'Hi Sporty team.',msg:"Thanks for taking a look. I'm applying for the Senior Commercial Talent Acquisition Specialist (EMEA) role, and this page is the longer version of my CV."}
+  };
+  const g=greet[(location.hash||'').slice(1).toLowerCase()];
+  const box=document.getElementById('hello');
+  if(g){document.getElementById('hello-name').textContent=g.name;document.getElementById('hello-msg').textContent=g.msg;box.hidden=false}
+  document.getElementById('hello-x').addEventListener('click',()=>{box.hidden=true});
+}
 {
   const s=document.getElementById('pitch');
   const L='stroke="rgba(244,247,242,.7)" stroke-width="2" fill="none"';

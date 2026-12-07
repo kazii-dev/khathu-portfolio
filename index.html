@@ -153,6 +153,28 @@ p{margin:0;max-width:62ch}
 .card .club{font-size:13px;font-weight:700;text-align:center;margin-top:-4px}
 .end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:14px;color:var(--dim);border-top:1px solid rgba(244,247,242,.25);padding-top:20px}
 
+/* Match report */
+.report{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:start}
+.tl{list-style:none;margin:0;padding:0;display:grid}
+.tl li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 18px;padding:20px 0;border-bottom:1px solid rgba(244,247,242,.25)}
+.tl li:first-child{padding-top:0}
+.tl .m{font:900 40px/1 var(--display);color:var(--coral);grid-row:span 2}
+.tl h3{font-size:clamp(24px,2.6vw,30px)}
+.tl li.win .m{color:var(--gold)}
+.side{display:grid;gap:18px}
+@media (min-width:900px){.side{position:sticky;top:80px}}
+.funnel{background:var(--chalk);color:var(--night);padding:22px;border-radius:3px;display:grid;gap:10px}
+.funnel .fr{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;align-items:center;font-weight:600;font-size:15px}
+.funnel .fb{height:34px;background:#DCE7DF;border-radius:2px}
+.funnel .ff{height:100%;background:#A9BFB1;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;font:900 22px/1 var(--display)}
+.funnel .ff.hot{background:var(--coral)}
+.ftbox{border:3px solid var(--gold);border-radius:3px;padding:20px;display:grid;gap:10px}
+.ftbox b{font:900 clamp(30px,4vw,40px)/1 var(--display);text-transform:uppercase;color:var(--gold)}
+.ftbox ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.sig .more{font-weight:700;color:var(--night);text-underline-offset:3px}
+@media (max-width:860px){.report{grid-template-columns:1fr}}
+@media (max-width:480px){.tl li{grid-template-columns:52px minmax(0,1fr)}.tl .m{font-size:30px}}
+
 /* Fixture nav */
 .nav{position:relative;z-index:8;background:var(--night);border-bottom:2px solid rgba(244,247,242,.2);
   padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
@@ -177,7 +199,7 @@ p{margin:0;max-width:62ch}
 </head>
 <body>
 <nav class="nav" aria-label="Sections"><div class="in"><strong>Khathu R.</strong><ul>
-<li><a href="#signings">Big hires</a></li><li><a href="#tactics">Playbook</a></li><li><a href="#player-coach">Player-coach</a></li><li><a href="#var">Data</a></li><li><a href="#any-ground">Range</a></li><li><a href="#off-the-pitch">Tech</a></li><li><a href="#transfers">Career</a></li><li><a href="#full-time">Full time</a></li>
+<li><a href="#signings">Big hires</a></li><li><a href="#match-report">Case study</a></li><li><a href="#tactics">Playbook</a></li><li><a href="#player-coach">Player-coach</a></li><li><a href="#var">Data</a></li><li><a href="#any-ground">Range</a></li><li><a href="#off-the-pitch">Tech</a></li><li><a href="#transfers">Career</a></li><li><a href="#full-time">Full time</a></li>
 </ul></div></nav>
 
 <!-- KICK-OFF -->
@@ -234,7 +256,7 @@ p{margin:0;max-width:62ch}
       <article class="sig"><span class="lbl">Epiroc · Southern Africa</span><h3>Regional Business Line Manager, Parts &amp; Services</h3><p>This person leads PSD, the highest-earning and most critical department in Epiroc's Southern African region, with more than 300 people under them. Get that hire wrong and every branch feels it by Monday.</p><p class="res">The region's biggest revenue line</p></article>
       <article class="sig"><span class="lbl">Epiroc · Australian entity, Africa focus</span><h3>Business Development Manager, GET</h3><p>GET is a brand-new business line for Epiroc, with no market share in Africa yet. This person builds the entire go-to-market approach from scratch. No existing clients, no playbook, just a continent to win.</p><p class="res">Starting from zero market share</p></article>
       <article class="sig"><span class="lbl">PC Chamdor · Epiroc's manufacturing business, South Africa</span><h3>General Manager</h3><p>PC Chamdor was acquired by Epiroc and is now its manufacturing arm in South Africa. The GM runs the whole operation and all 150 people in it. The top job, in a business still settling into its new owner.</p><p class="res">150 people, one leader</p></article>
-      <article class="sig"><span class="lbl">PC Chamdor · factory floor</span><h3>Production Manager</h3><p>The driving force behind everything PC Chamdor makes. This person oversees 60 people on the production side and keeps the factory hitting its numbers. When the GM sets the direction, this is who turns it into output.</p><p class="res">60 people, one production line to run</p></article>
+      <article class="sig"><span class="lbl">PC Chamdor · factory floor</span><h3>Production Manager</h3><p>The driving force behind everything PC Chamdor makes. This person oversees 60 people on the production side and keeps the factory hitting its numbers. When the GM sets the direction, this is who turns it into output.</p><p class="res">60 people, one production line to run</p><a class="more" href="#match-report">How I found her ↓</a></article>
       <article class="sig wide"><span class="lbl">Quantanite · repeat mandate</span><h3>Director of Operations</h3><p>I ran this search more than once. Each director leads teams of up to 150 people on customer experience campaigns for well-known businesses in the UK and the United States. I also hired the operations and call centre managers who report in.</p><p class="res">Up to 150 people per director</p></article>
     </div>
     <h3>And the rest of the board</h3>
@@ -246,6 +268,43 @@ p{margin:0;max-width:62ch}
       <li><b>Automation Product Specialist</b><span>Scarce skill</span><small>Mapped a tiny market and built an internal route</small></li>
       <li><b>Support functions</b><span>Led</span><small>Quantanite recruitment for support roles</small></li>
     </ul>
+  </div></div>
+</section>
+
+<!-- MATCH REPORT -->
+<section class="band night" id="match-report">
+  <div class="in"><div class="touch">
+    <span class="min"><b>30'</b> Match report</span>
+    <h2>One search, start to finish</h2>
+    <p class="lede">The Production Manager at PC Chamdor is one of my proudest hires. Here's how it actually went.</p>
+    <div class="report">
+      <ol class="tl">
+        <li><span class="m">1'</span><h3>The brief</h3><p>The hiring manager was the outgoing GM, about to move to a new role in Sweden, and known for very high standards. She wanted someone who could land fast, spend their days on the floor with the team instead of in an office, bring Epiroc's manufacturing excellence model into a newly acquired business, and do it all lean. Ideally from our industry.</p></li>
+        <li><span class="m">12'</span><h3>The scouting report</h3><p>I ran a LinkedIn Talent Insights report: where the talent was, who employed them, which industries they sat in, who was open to a move and how often people changed jobs. The answer was awkward. Most equipment makers build overseas, in their home countries and in China. In South Africa they mostly remanufacture used equipment. There was hardly anyone to find.</p></li>
+        <li><span class="m">20'</span><h3>The tactical switch</h3><p>I set up a second call and walked her through the data. My pitch: stop hunting for our industry and hunt for the skill. Anyone who had properly delivered manufacturing excellence and lean programmes, in any sector. She agreed.</p></li>
+        <li><span class="m">35'</span><h3>The hunt</h3><p>Boolean searches on LinkedIn and PNet, South Africa's biggest job board, running side by side. InMails for the people I found on LinkedIn, phone calls for the ones on PNet. I came out with six candidates I'd back. Then I opened the advert and invited all six to apply. Every one of them did.</p></li>
+        <li><span class="m">60'</span><h3>The shortlist</h3><p>Eight on the shortlist: my six, plus two strong people who applied on their own. She picked five to interview, and all five came from my sourcing.</p></li>
+        <li class="win"><span class="m">90'</span><h3>The winner</h3><p>She came from food manufacturing, with an industrial engineering background and real depth in manufacturing excellence and lean. She was also a win for Epiroc's goal of bringing more women into operations and leadership.</p></li>
+      </ol>
+      <aside class="side">
+        <div class="funnel" role="img" aria-label="Funnel: 6 sourced, 2 direct applicants, 8 shortlisted, 5 interviewed, 1 hired">
+          <strong>The funnel</strong>
+          <div class="fr"><span>Sourced by me</span><div class="fb"><div class="ff" style="width:75%">6</div></div></div>
+          <div class="fr"><span>Direct applicants</span><div class="fb"><div class="ff" style="width:25%">2</div></div></div>
+          <div class="fr"><span>Shortlisted</span><div class="fb"><div class="ff" style="width:100%">8</div></div></div>
+          <div class="fr"><span>Interviewed</span><div class="fb"><div class="ff" style="width:62.5%">5</div></div></div>
+          <div class="fr"><span>Hired</span><div class="fb"><div class="ff hot" style="width:12.5%">1</div></div></div>
+        </div>
+        <div class="ftbox">
+          <b>Full-time result</b>
+          <ul>
+            <li>More than 8 months in and performing extremely well.</li>
+            <li>The outgoing GM recommended her as a future General Manager, next in line after the incoming one.</li>
+            <li>Every interviewee came from my own sourcing.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
   </div></div>
 </section>
 

@@ -114,6 +114,10 @@ p{margin:0;max-width:62ch}
 .tech-cards .card{border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
 .tech-cards .card:hover{box-shadow:9px 9px 0 var(--ink);transform:translate(-3px,-3px)}
 
+.pair{margin:0;display:grid;gap:4px}
+.pair dt{font:800 15px/1.2 var(--display);text-transform:uppercase;letter-spacing:.04em;color:var(--sun);margin-top:8px}
+.pair dd{margin:0}
+
 /* Field report */
 .report{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);gap:clamp(24px,4vw,52px);align-items:start}
 .steps{list-style:none;margin:0;padding:0;display:grid;position:relative}
@@ -279,12 +283,16 @@ p{margin:0;max-width:62ch}
   <div class="in">
     <span class="stop"><i></i>Why energy</span>
     <h2>Different fuel, same pressure</h2>
-    <p class="lede">Mining, heavy industry and energy run on the same things: safety-critical work, scarce technical skills, big commercial targets and teams spread across borders. I've spent my career hiring for exactly that.</p>
+    <p class="lede">Energy hasn't been my sector yet, but its hiring pressures are the same ones I deal with every day in mining and heavy industry. Here's how they line up.</p>
     <div class="cards cards3">
-      <article class="card"><span class="lbl">Safety first</span><h3>Sites where mistakes are expensive</h3><p>Safety Officers, supervisors, artisans and trainers for mine sites and plants, hired with checks done properly and safety culture in the brief from day one.</p></article>
-      <article class="card"><span class="lbl">Scarce skills</span><h3>Engineers and artisans are hard to find</h3><p>Millwrights, fitters, diesel mechanics and automation specialists come from small talent pools. I map the market, build pools before roles open and find people who aren't looking. <a href="#technical" style="color:var(--sun);font-weight:700">More on technical hiring ↓</a></p></article>
-      <article class="card"><span class="lbl">New markets</span><h3>Building something from zero</h3><p>The GET Business Development Manager joined a brand-new business line with no market share in Africa. Hiring for growth into a new market is what the energy transition feels like on the ground.</p></article>
-      <article class="card"><span class="lbl">Across borders</span><h3>One region, many countries</h3><p>I recruit across 13 countries today, so a remit that covers South Africa and its neighbours feels like home: different labour laws, pay norms and talent markets, one consistent process.</p></article>
+      <article class="card"><span class="lbl">Pressure 1</span><h3>Safety comes first</h3>
+        <dl class="pair"><dt>In energy</dt><dd>Refineries, depots and plants can't carry an unsafe hire.</dd><dt>Where I've handled it</dt><dd>Safety Officers, supervisors and trainers for mine sites, hired early and checked properly.</dd></dl></article>
+      <article class="card"><span class="lbl">Pressure 2</span><h3>Technical skills are scarce</h3>
+        <dl class="pair"><dt>In energy</dt><dd>Engineers, technicians and artisans are in short supply and hard to keep.</dd><dt>Where I've handled it</dt><dd>Artisan and specialist hiring, trade testing and ready talent pools. <a href="#technical" style="color:var(--sun);font-weight:700">See technical hiring ↓</a></dd></dl></article>
+      <article class="card"><span class="lbl">Pressure 3</span><h3>Growing into new markets</h3>
+        <dl class="pair"><dt>In energy</dt><dd>The energy transition means new business lines that need people who can build from scratch.</dd><dt>Where I've handled it</dt><dd>The Business Development Manager for GET, a brand-new Epiroc business line starting from zero market share in Africa.</dd></dl></article>
+      <article class="card"><span class="lbl">Pressure 4</span><h3>Teams across borders</h3>
+        <dl class="pair"><dt>In energy</dt><dd>Regional businesses span several countries, each with its own labour laws, pay norms and talent market.</dd><dt>Where I've handled it</dt><dd>I recruit across 13 countries today, with one consistent process.</dd></dl></article>
     </div>
   </div>
 </section>

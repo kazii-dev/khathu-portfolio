@@ -123,6 +123,9 @@ p{margin:0;max-width:64ch}
 .proc li{background:var(--panel);border:2px solid var(--rule);border-top:6px solid var(--flow);border-radius:12px;padding:18px;display:grid;gap:6px;align-content:start}
 @media (max-width:860px){.proc{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.proc{grid-template-columns:1fr}}
+.yes span{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;max-width:420px}
+.yes i{aspect-ratio:1;border-radius:50% 50% 30% 30%;background:var(--flame)}
+.yes i:nth-child(4n){background:var(--flow)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,52px);align-items:start}
 @media (max-width:820px){.split{grid-template-columns:1fr}}
 .ticks{list-style:none;margin:0;padding:0;display:grid;gap:14px}
@@ -177,7 +180,7 @@ p{margin:0;max-width:64ch}
     <div class="hero">
       <div class="hero-txt">
         <h1>Khathu<span>Ramagoma</span></h1>
-        <p class="lede">Hi, I'm Khathu. I keep talent pipelines flowing for businesses where the wrong hire is expensive. Engineers, managers, specialists and leaders, across South Africa and well beyond it.</p>
+        <p class="lede">Hi, I'm Khathu. I find critical talent for businesses that can't afford to get the hire wrong. GMs, directors, engineers, managers and specialists, wherever they are and whoever currently has them.</p>
         <ul class="chips" aria-label="What I hire">
           <li class="hot">Critical &amp; senior hires</li><li>Headhunting</li><li>Market mapping</li><li>Graduates &amp; interns</li><li>Employment equity</li>
         </ul>
@@ -187,20 +190,20 @@ p{margin:0;max-width:64ch}
         <figcaption><b>Talent Acquisition</b>Johannesburg · 13 countries</figcaption>
       </figure>
     </div>
-    <div class="schem"><svg id="schem" aria-label="A process diagram of a talent pipeline: brief, map, approach, assess, offer, onboard"></svg><span class="cap">Talent pipeline · live</span></div>
+    <div class="schem"><svg id="schem" aria-label="A process diagram of a talent pipeline: brief, map, approach, assess, offer, onboard"></svg><span class="cap">Talent pipeline · flowing nicely</span></div>
   </div></div>
 </header>
 
 <section class="band alt" id="readings">
   <div class="in"><div class="unit">
     <span class="tag"><b>01</b>Readings</span>
-    <h2>The numbers on the gauges</h2>
+    <h2>Today's readings</h2>
     <div class="readings">
       <div class="rd hot"><b>83</b><span>Hires in 2026, as of 30 October</span><div class="meter"><i style="width:92%"></i></div></div>
-      <div class="rd"><b>13</b><span>Countries I recruit across right now</span><div class="meter"><i style="width:65%"></i></div></div>
-      <div class="rd"><b><s>90</s>44</b><span>Days to fill a role, before and after</span><div class="meter"><i style="width:49%"></i></div></div>
-      <div class="rd"><b>300+</b><span>People overseen by one leader I placed</span><div class="meter"><i style="width:80%"></i></div></div>
-      <div class="rd"><b>80+</b><span>Countries in the global matrix organisation I work in</span><div class="meter"><i style="width:85%"></i></div></div>
+      <div class="rd"><b>13</b><span>Countries on my desk right now</span><div class="meter"><i style="width:65%"></i></div></div>
+      <div class="rd"><b><s>90</s>44</b><span>Days to fill a role. We used to wait three months. Now it's about six weeks.</span><div class="meter"><i style="width:49%"></i></div></div>
+      <div class="rd"><b>300+</b><span>People overseen by one leader I placed. No pressure, then.</span><div class="meter"><i style="width:80%"></i></div></div>
+      <div class="rd hot"><b>40</b><span>YES interns starting in 2027, recruited with my two coordinators</span><div class="meter"><i style="width:40%"></i></div></div>
       <div class="rd"><b>2</b><span>Recruitment Coordinators I lead while running my own searches</span><div class="meter"><i style="width:30%"></i></div></div>
     </div>
   </div></div>
@@ -209,15 +212,15 @@ p{margin:0;max-width:64ch}
 <section class="band" id="critical">
   <div class="in"><div class="unit">
     <span class="tag"><b>02</b>Critical hires</span>
-    <h2>The hires the business couldn't afford to miss</h2>
-    <p class="lede">Most of my work is for roles where a gap costs money every day. These are the ones I'm proudest of.</p>
+    <h2>The hires I'm proudest of</h2>
+    <p class="lede">These are the ones that kept me up at night. When the wrong person can cost you a whole business line, you take your time and you don't miss. All of it inside a global matrix organisation of 80+ countries and 20,000+ people.</p>
     <div class="cards">
-      <article class="card"><span class="lbl">Epiroc · Southern Africa</span><h3>Regional Business Line Manager, Parts &amp; Services</h3><p>Leads PSD, the highest-earning and most critical department in Epiroc's Southern African region, overseeing a department of more than 300 people.</p><p class="res">The region's biggest revenue line</p></article>
-      <article class="card"><span class="lbl">Epiroc · Australian entity, Africa focus</span><h3>Business Development Manager, GET</h3><p>GET is a brand-new Epiroc business line with no market share in Africa yet. This person builds the whole go-to-market approach from scratch.</p><p class="res">Starting from zero market share</p></article>
-      <article class="card"><span class="lbl">PC Chamdor · Epiroc's SA manufacturing business</span><h3>General Manager</h3><p>PC Chamdor was acquired by Epiroc and is now its manufacturing arm in South Africa. The GM runs the whole operation and all 150 people in it.</p><p class="res">150 people, one leader</p></article>
-      <article class="card"><span class="lbl">PC Chamdor · factory floor</span><h3>Production Manager</h3><p>The driving force behind everything PC Chamdor makes, overseeing 60 people on the production side and keeping the factory hitting its numbers.</p><p class="res">60 people, one production line</p><a class="more" href="#field-report">Read the field report ↓</a></article>
-      <article class="card"><span class="lbl">Epiroc · 8-month contract</span><h3>Finance Controller</h3><p>Parental-leave cover, and short contracts are a hard sell. The team planned to use a specialist finance agency. I asked for 48 hours, searched LinkedIn for contractors, consultants and people between roles, sent 10 InMails, got 7 full CVs and presented the best 5 against the agreed criteria. They interviewed all five, and the new controller started on 1 December.</p><p class="res">10 InMails, 7 replies, 5 interviews</p></article>
-      <article class="card"><span class="lbl">Quantanite · repeat mandate</span><h3>Director of Operations</h3><p>A search I ran more than once. Each director leads teams of up to 150 people on customer experience campaigns for well-known businesses in the UK and the United States.</p><p class="res">Up to 150 people per director</p></article>
+      <article class="card"><span class="lbl">Epiroc · Southern Africa</span><h3>Regional Business Line Manager, Parts &amp; Services</h3><p>Leads PSD, the highest-earning and most critical department in Epiroc's Southern African region, overseeing a department of more than 300 people. Get that hire wrong and every branch feels it by Monday.</p><p class="res">The region's biggest revenue line</p></article>
+      <article class="card"><span class="lbl">Epiroc · Australian entity, Africa focus</span><h3>Business Development Manager, GET</h3><p>GET is a brand-new Epiroc business line with no market share in Africa yet. This person builds the whole go-to-market approach from scratch. No existing clients, no playbook, just a continent to win.</p><p class="res">Starting from zero market share</p></article>
+      <article class="card"><span class="lbl">PC Chamdor · Epiroc's SA manufacturing business</span><h3>General Manager</h3><p>PC Chamdor was acquired by Epiroc and is now its manufacturing arm in South Africa. The GM runs the whole operation and all 150 people in it. The top job, in a business still settling into its new owner.</p><p class="res">150 people, one leader</p></article>
+      <article class="card"><span class="lbl">PC Chamdor · factory floor</span><h3>Production Manager</h3><p>The driving force behind everything PC Chamdor makes, overseeing 60 people on the production side and keeping the factory hitting its numbers. When the GM sets the direction, this is who turns it into output.</p><p class="res">60 people, one production line</p><a class="more" href="#field-report">Read the field report ↓</a></article>
+      <article class="card"><span class="lbl">Epiroc · 8-month contract</span><h3>Finance Controller</h3><p>Parental-leave cover, and short contracts are a hard sell. The team wanted to call a specialist finance agency. I asked for 48 hours instead, searched LinkedIn for contractors, consultants and people between roles, sent 10 InMails, got 7 full CVs and presented the best 5 against the agreed criteria. They interviewed all five, and the new controller started on 1 December.</p><p class="res">10 InMails, 7 replies, 5 interviews</p></article>
+      <article class="card"><span class="lbl">Quantanite · repeat mandate</span><h3>Director of Operations</h3><p>When a business keeps handing you its director roles, you take it as a compliment. Each director leads teams of up to 150 people on customer experience campaigns for well-known businesses in the UK and the United States.</p><p class="res">Up to 150 people per director</p></article>
     </div>
     <h3>Also on the list</h3>
     <ul class="list">
@@ -234,14 +237,14 @@ p{margin:0;max-width:64ch}
 <section class="band alt" id="field-report">
   <div class="in"><div class="unit">
     <span class="tag"><b>03</b>Field report</span>
-    <h2>Headhunting and market mapping, start to finish</h2>
-    <p class="lede">The Production Manager at PC Chamdor, Epiroc's manufacturing business. Here's how the search actually went.</p>
+    <h2>One search, start to finish</h2>
+    <p class="lede">The Production Manager at PC Chamdor, Epiroc's manufacturing business. It's my favourite example of headhunting and market mapping, so here's how it actually went.</p>
     <div class="report">
       <ol class="steps">
         <li><span class="n">1</span><h3>The brief</h3><p>The hiring manager was the outgoing GM, about to move to a new role in Sweden, and known for very high standards. She wanted someone who could land fast, spend their days on the floor instead of in an office, bring Epiroc's manufacturing excellence model into a newly acquired business, and do it lean. Ideally from our industry.</p></li>
-        <li><span class="n">2</span><h3>Mapping the market</h3><p>I ran a LinkedIn Talent Insights report: where the talent was, who employed them, which industries they sat in, who was open to a move and how often people changed jobs. Most equipment makers build overseas, in their home countries and China. In South Africa they mostly remanufacture used equipment. There was hardly anyone to find.</p></li>
-        <li><span class="n">3</span><h3>Advising the hiring manager</h3><p>I set up a second call and walked her through the data. My recommendation: stop hunting for our industry and hunt for the skill. Anyone who had properly delivered manufacturing excellence and lean programmes, in any sector. She agreed.</p></li>
-        <li><span class="n">4</span><h3>Headhunting</h3><p>Boolean searches on LinkedIn and PNet, side by side. InMails for the people I found on LinkedIn, phone calls for the ones on PNet. Six candidates I'd back. I opened the advert and invited all six to apply, and every one of them did.</p></li>
+        <li><span class="n">2</span><h3>Mapping the market</h3><p>I ran a LinkedIn Talent Insights report: where the talent was, who employed them, which industries they sat in, who was open to a move and how often people changed jobs. Most equipment makers build overseas, in their home countries and China. In South Africa they mostly remanufacture used equipment. The answer was awkward: there was hardly anyone to find.</p></li>
+        <li><span class="n">3</span><h3>Changing course</h3><p>I set up a second call and walked her through the data. My pitch: stop hunting for our industry and hunt for the skill. Anyone who had properly delivered manufacturing excellence and lean programmes, in any sector. She agreed.</p></li>
+        <li><span class="n">4</span><h3>Headhunting</h3><p>Boolean searches on LinkedIn and PNet, side by side. InMails for the people I found on LinkedIn, phone calls for the ones on PNet. Six candidates I'd back. I opened the advert and invited all six to apply. Every one of them did.</p></li>
         <li><span class="n">5</span><h3>Shortlist and interviews</h3><p>Eight on the shortlist: my six, plus two strong direct applicants. She picked five to interview, all five from my sourcing.</p></li>
         <li class="win"><span class="n">6</span><h3>The hire</h3><p>She came from food manufacturing, with an industrial engineering background and real depth in manufacturing excellence and lean. The hire also moved Epiroc closer to its goal of more women in operations and leadership.</p></li>
       </ol>
@@ -270,19 +273,19 @@ p{margin:0;max-width:64ch}
 <section class="band" id="process">
   <div class="in"><div class="unit">
     <span class="tag"><b>04</b>Process</span>
-    <h2>Full-cycle, from need to first day</h2>
+    <h2>How I actually run a search</h2>
     <ol class="proc">
-      <li><h3>Plan with the business</h3><p>Workforce needs agreed with hiring managers, plus honest advice on which profiles are scarce and what they'll cost.</p></li>
-      <li><h3>Map and headhunt</h3><p>Market mapping, Talent Insights, Boolean searches on LinkedIn Recruiter and PNet, and direct approaches to people who aren't looking.</p></li>
-      <li><h3>Screen properly</h3><p>CV review, phone screens and competency-based interviews, with Criteria and Predictive Index assessments where they help.</p></li>
-      <li><h3>Run the process</h3><p>Interviews coordinated, the ATS kept clean in SAP SuccessFactors or BambooHR, and every stage visible in my trackers.</p></li>
-      <li><h3>Negotiate and close</h3><p>Offers, counter-offers and notice periods handled end to end. My law degree helps when the terms get technical.</p></li>
-      <li><h3>Onboard well</h3><p>Background checks done before the offer goes out, and a smooth handover into the first day.</p></li>
+      <li><h3>Plan with the business</h3><p>We agree on what good looks like, and I'm honest about which profiles are scarce. If the market says the brief is unrealistic, I'll tell you early. Kindly.</p></li>
+      <li><h3>Map and headhunt</h3><p>Talent Insights, Boolean strings on LinkedIn Recruiter and PNet, and a lot of curiosity. The best people usually aren't looking.</p></li>
+      <li><h3>Screen properly</h3><p>Phone screens and competency-based interviews, backed by Criteria and Predictive Index. Gut feel is welcome. It just doesn't get the final vote.</p></li>
+      <li><h3>Run the process</h3><p>Interviews coordinated and the ATS kept clean. I'm at home in SAP SuccessFactors and BambooHR. Give me a new system, a login and a day.</p></li>
+      <li><h3>Negotiate and close</h3><p>Offers, counter-offers and notice periods handled end to end. My law degree comes in handy when a contract gets creative.</p></li>
+      <li><h3>Onboard well</h3><p>Checks done before the offer goes out, not after the start date, and a smooth handover into day one.</p></li>
     </ol>
     <div class="split">
       <div style="display:grid;gap:16px">
-        <h3>Faster without cutting corners</h3>
-        <p>I turn ATS exports into trackers and dashboards that flag ageing roles, stuck candidates and shaky offers early. That's how average time to fill came down from about 90 days to about 44.</p>
+        <h3>Faster, without cutting corners</h3>
+        <p>I'm a little obsessed with recruitment data. My trackers flag ageing roles, stuck candidates and shaky offers before anyone has to ask. That's how average time to fill came down from about 90 days to about 44.</p>
       </div>
       <div class="ttf" role="img" aria-label="Average time to fill: about 90 days at baseline, about 44 days in Q3 to Q4 2025">
         <strong>Average time to fill</strong>
@@ -298,14 +301,16 @@ p{margin:0;max-width:64ch}
     <span class="tag"><b>05</b>Early careers</span>
     <div class="split">
       <div style="display:grid;gap:20px">
-        <h2>Building the next generation of talent</h2>
-        <p class="lede">A healthy pipeline isn't only senior hires. I recruit graduates and interns too, and I like being the person who gets someone their first real job.</p>
+        <h2>Topping up the future reserves</h2>
+        <p class="lede">Senior hires keep the lights on today. Early careers keep them on in ten years. And getting someone their very first job never gets old.</p>
+        <div class="yes" role="img" aria-label="40 interns"><span id="yes"></span></div>
+        <p class="dim">40 interns. 40 first jobs. Starting 2027.</p>
       </div>
       <ul class="ticks">
-        <li><span><b>Graduates and interns.</b> Recruiting early-career talent and setting them up to grow into the business.</span></li>
-        <li><span><b>Universities and job fairs.</b> Representing the employer brand on campus and at careers fairs, and building relationships with institutions.</span></li>
-        <li><span><b>Recruitment agencies.</b> Managing agency partners when they add value, and knowing when direct sourcing will be faster and better.</span></li>
-        <li><span><b>Talent pools.</b> I cleaned a regional pool from 120 profiles to 79 people who are qualified and actually answer the phone, so the next search starts with a shortlist.</span></li>
+        <li><span><b>40 YES interns for 2027.</b> My two coordinators and I recruited a full intake of 40 interns through the Youth Employment Service. They start in 2027, and that one feels good.</span></li>
+        <li><span><b>Campus and training partners.</b> I work with the University of Pretoria, the University of Johannesburg and the Artisan Training Institute, from careers fairs to building graduate and artisan pipelines.</span></li>
+        <li><span><b>Agency partners.</b> I bring agencies in when they add value, and I know when going direct will be faster.</span></li>
+        <li><span><b>Shortlists before the role opens.</b> I cleaned a regional talent pool from 120 profiles down to 79 people who are qualified and actually answer the phone.</span></li>
       </ul>
     </div>
   </div></div>
@@ -316,11 +321,11 @@ p{margin:0;max-width:64ch}
     <span class="tag"><b>06</b>Equity &amp; compliance</span>
     <div class="split">
       <div style="display:grid;gap:20px">
-        <h2>Fair, compliant and built for diversity</h2>
-        <p class="lede">I hire with employment equity and gender targets in mind from the first conversation, not as a box to tick at the end.</p>
+        <h2>Fair by design</h2>
+        <p class="lede">Employment equity and gender targets go into the brief on day one. They're part of getting the hire right.</p>
       </div>
       <ul class="ticks">
-        <li><span><b>Women in operations.</b> My Production Manager hire put a woman into a senior operational role, and she's now in line for General Manager.</span></li>
+        <li><span><b>Women in operations.</b> My Production Manager hire put a woman into a senior operational role. She's now in line for General Manager, which still makes me smile.</span></li>
         <li><span><b>Employment equity.</b> Shortlists built with the business's employment equity plan in view.</span></li>
         <li><span><b>Law-backed compliance.</b> A BCom in Law with an HR major means labour law, contracts and POPIA are familiar ground.</span></li>
         <li><span><b>Clean checks.</b> Qualifications and backgrounds verified through Dots Africa and MIE before offers go out.</span></li>
@@ -381,11 +386,11 @@ p{margin:0;max-width:64ch}
       <img src="../khathu-arms.jpg" alt="Khathu with arms crossed against a dark blue backdrop" width="1000" height="1500">
       <div style="display:grid;gap:20px">
         <h2>Let's keep it flowing.</h2>
-        <p class="lede">If you need someone who can fill critical roles, build the early-career pipeline and do it all fairly and fast, I'd love to talk.</p>
+        <p class="lede">If you've scrolled all the way to the end of the pipeline, I'd love to talk. Bring me your hardest search and let's see what happens.</p>
         <p class="dim">Based in Johannesburg, South Africa.</p>
       </div>
     </div>
-    <div class="foot"><span>Khathutshelo Thalukanyo Ramagoma</span><span>Talent Acquisition</span></div>
+    <div class="foot"><span>Khathutshelo Thalukanyo Ramagoma</span><span>Thanks for reading all the way down</span></div>
   </div></div>
 </section>
 
@@ -411,6 +416,7 @@ p{margin:0;max-width:64ch}
     s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=h;
   };
   const ro=new ResizeObserver(draw);ro.observe(s);
+  document.getElementById('yes').innerHTML='<i></i>'.repeat(40);
 
   const links=[...document.querySelectorAll('.nav a')];
   const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}}},{rootMargin:'-45% 0px -50% 0px'});

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Khathu Ramagoma · Talent Pipeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+/* VOICE: a recruiter who runs hiring like a well-run plant. Warm, plain, confident.
+   IDEA: the page is a process flow diagram of a talent pipeline: units, readings, field reports.
+   PICTURE: a live schematic in the hero, talent flowing from intake to onboarding past Khathu's photo.
+   COLOUR and TYPE: engineering-drawing paper, process ink, flame orange accent, teal flow lines; Barlow Condensed + Barlow.
+   LAYOUT: one pipe runs down the left of every section; each section is a unit on that line. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#F3F5F0,#0E1517);--panel:light-dark(#FFFFFF,#172124);--ink:light-dark(#13222A,#E8EEEA);
+  --dim:light-dark(#53636A,#9FB1B5);--rule:light-dark(#CBD3CF,#2C3A3E);--flame:light-dark(#D9481F,#FF6A3D);
+  --flow:light-dark(#0E7C86,#3CC4CF);--flow-soft:light-dark(#DCEFEF,#12363A);--grid:light-dark(rgba(19,34,42,.06),rgba(232,238,234,.05));
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body);overflow-x:clip;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+a{color:var(--flow)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--flame);outline-offset:3px}
+.band{padding-block:clamp(44px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background-color:var(--panel)}
+.in{max-width:1240px;margin:0 auto}
+.unit{position:relative;padding-left:clamp(28px,4vw,52px);display:grid;gap:clamp(20px,3.5vw,32px)}
+.unit::before{content:"";position:absolute;left:8px;top:0;bottom:-200px;width:6px;border-radius:3px;
+  background:repeating-linear-gradient(180deg,var(--flow) 0 14px,var(--flow-soft) 14px 22px);background-size:6px 22px;animation:flow 1.2s linear infinite}
+@keyframes flow{to{background-position:0 22px}}
+.band:last-of-type .unit::before{bottom:0}
+.tag{justify-self:start;display:inline-flex;align-items:center;gap:10px;margin-left:calc(-1*clamp(28px,4vw,52px) + 1px);
+  background:var(--panel);border:2px solid var(--flow);border-radius:999px;padding:6px 14px 6px 6px;font:600 15px/1 var(--body)}
+.tag b{display:grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border-radius:999px;background:var(--flow);color:var(--panel);font:800 15px/1 var(--display)}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.02;text-transform:uppercase}
+h1{font-weight:800;font-size:clamp(48px,11vw,120px);overflow-wrap:anywhere;line-height:.88;letter-spacing:-.01em}
+h1 span{display:block;color:var(--flame)}
+h2{font-weight:800;font-size:clamp(38px,5.4vw,60px);max-width:18ch}
+h3{font-weight:700;font-size:clamp(24px,2.4vw,28px)}
+p{margin:0;max-width:64ch}
+.lede{font-size:clamp(18px,2vw,21px);line-height:1.5;max-width:50ch}
+.dim{color:var(--dim)}
+
+/* Nav */
+.nav{background:#13222A;color:#F3F5F0;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));z-index:8}
+.nav .in{display:flex;align-items:center;gap:20px;overflow-x:auto;scrollbar-width:none}
+.nav .in::-webkit-scrollbar{display:none}
+.nav strong{flex:none;font:800 22px/1 var(--display);text-transform:uppercase;padding-block:14px;white-space:nowrap}
+.nav ul{flex:none;display:flex;gap:2px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav li{flex:none}
+.nav a{display:block;white-space:nowrap;color:inherit;text-decoration:none;font-weight:600;font-size:15px;padding:14px 11px;border-bottom:3px solid transparent}
+.nav a:hover,.nav a.on{border-bottom-color:var(--flame)}
+@media (min-width:900px){.nav{position:sticky;top:env(safe-area-inset-top,0px)}html{scroll-padding-top:70px}}
+@media (max-width:899px){.nav strong{display:none}.nav ul{margin-left:0}}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero-txt{display:grid;gap:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{font:600 15px/1 var(--body);padding:10px 12px;border:2px solid var(--rule);border-radius:999px;background:var(--panel)}
+.chips li.hot{background:var(--flame);border-color:var(--flame);color:#fff}
+.portrait{position:relative;margin:0;justify-self:center;width:min(380px,84vw)}
+.portrait img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 10%;border-radius:200px 200px 18px 18px;border:6px solid var(--panel);box-shadow:0 24px 50px rgba(0,0,0,.18)}
+.portrait figcaption{position:absolute;left:-14px;bottom:22px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font:600 15px/1.25 var(--body);max-width:230px}
+.portrait figcaption b{display:block;font:800 22px/1 var(--display);text-transform:uppercase;color:var(--flame)}
+@media (max-width:820px){.hero{grid-template-columns:1fr}.portrait figcaption{left:8px}}
+.schem{position:relative;height:clamp(200px,24vw,240px);background:var(--panel);border:2px solid var(--rule);border-radius:16px}
+.schem svg{position:absolute;inset:0;width:100%;height:100%}
+.schem .cap{position:absolute;right:14px;top:12px;font-size:14px;color:var(--dim)}
+@keyframes dash{to{stroke-dashoffset:-40}}
+.schem .pipe{animation:dash 1.2s linear infinite}
+@media (max-width:600px){.schem{height:520px}.schem .cap{top:auto;bottom:10px}}
+
+/* Readings */
+.readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rd{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:18px 18px 20px;display:grid;gap:8px;align-content:start}
+.rd b{font:800 clamp(52px,7vw,80px)/.9 var(--display);font-variant-numeric:tabular-nums;color:var(--ink)}
+.rd b s{font-size:.5em;color:var(--dim);margin-right:4px;text-decoration-thickness:3px}
+.rd .meter{height:8px;border-radius:4px;background:var(--flow-soft);overflow:hidden}
+.rd .meter i{display:block;height:100%;background:var(--flow)}
+.rd.hot .meter i{background:var(--flame)}
+@media (max-width:760px){.readings{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.readings{grid-template-columns:1fr}}
+
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:clamp(18px,3vw,26px);display:grid;gap:10px;align-content:start}
+.card .lbl{justify-self:start;font:600 14px/1 var(--body);color:var(--flow);background:var(--flow-soft);padding:7px 10px;border-radius:999px}
+.card .res{font:700 20px/1.2 var(--display);text-transform:uppercase;color:var(--flame)}
+.card a.more{font-weight:700}
+@media (max-width:760px){.cards{grid-template-columns:1fr}}
+.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0 28px;border-top:2px solid var(--ink)}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--rule)}
+.list b{font:700 21px/1.1 var(--display);text-transform:uppercase}
+.list span{color:var(--flame);font-weight:600;font-size:15px;white-space:nowrap}
+.list small{grid-column:1/-1;color:var(--dim);font-size:15px}
+
+/* Field report */
+.report{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);gap:clamp(24px,4vw,52px);align-items:start}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 16px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.steps li:first-child{padding-top:0}
+.steps .n{grid-row:span 2;width:38px;height:38px;border-radius:50%;border:3px solid var(--flow);display:grid;place-items:center;font:800 18px/1 var(--display);color:var(--flow)}
+.steps li.win .n{border-color:var(--flame);background:var(--flame);color:#fff}
+.side{display:grid;gap:16px}
+@media (min-width:900px){.side{position:sticky;top:84px}}
+.funnel{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:20px;display:grid;gap:10px}
+.fr{display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:10px;align-items:center;font-weight:600;font-size:15px}
+.fb{height:30px;background:var(--flow-soft);border-radius:6px;overflow:hidden}
+.ff{height:100%;background:var(--flow);color:#fff;display:flex;align-items:center;justify-content:flex-end;padding-right:9px;font:800 19px/1 var(--display)}
+.ff.hot{background:var(--flame)}
+.outcome{border:3px solid var(--flame);border-radius:14px;padding:18px;display:grid;gap:8px;background:var(--panel)}
+.outcome b{font:800 28px/1 var(--display);text-transform:uppercase;color:var(--flame)}
+.outcome ul{margin:0;padding-left:18px;display:grid;gap:6px}
+@media (max-width:860px){.report{grid-template-columns:1fr}}
+
+/* Process */
+.proc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.proc li{background:var(--panel);border:2px solid var(--rule);border-top:6px solid var(--flow);border-radius:12px;padding:18px;display:grid;gap:6px;align-content:start}
+@media (max-width:860px){.proc{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.proc{grid-template-columns:1fr}}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,52px);align-items:start}
+@media (max-width:820px){.split{grid-template-columns:1fr}}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.ticks li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px}
+.ticks li::before{content:"";width:20px;height:20px;margin-top:4px;border-radius:50%;border:4px solid var(--flame)}
+
+/* TTF */
+.ttf{background:var(--panel);border:2px solid var(--rule);border-radius:14px;padding:22px;display:grid;gap:12px}
+.ttf .row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:center;font-weight:600}
+.ttf .bar{height:38px;background:var(--flow-soft);border-radius:6px;overflow:hidden}
+.ttf .fill{height:100%;display:flex;align-items:center;justify-content:flex-end;padding-right:12px;font:800 22px/1 var(--display);white-space:nowrap}
+.ttf .b1{width:100%;background:var(--rule);color:var(--ink)}
+.ttf .b2{width:48.9%;background:var(--flame);color:#fff}
+
+/* Kazii */
+.flowlist{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:f}
+.flowlist li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 12px;counter-increment:f}
+.flowlist li::before{content:counter(f);grid-row:span 2;width:30px;height:30px;border-radius:50%;background:var(--flow);color:#fff;font:800 17px/30px var(--display);text-align:center}
+.flowlist b{font:700 20px/1.1 var(--display);text-transform:uppercase}
+.flowlist span{font-size:15px;color:var(--dim)}
+.live{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--flame);margin:0}
+.live i{width:10px;height:10px;border-radius:50%;background:var(--flame);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.pills{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.pills li{font:600 15px/1 var(--body);padding:9px 11px;border:2px solid var(--rule);border-radius:999px;background:var(--panel)}
+.pills.tech li{border-color:var(--flow);color:var(--flow)}
+
+/* Career */
+.tx{width:100%;border-collapse:collapse}
+.tx th{text-align:left;font:600 14px/1.2 var(--body);color:var(--dim);padding:0 12px 10px 0;border-bottom:2px solid var(--ink)}
+.tx td{padding:14px 12px 14px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.tx td:first-child{font:700 21px/1.1 var(--display);text-transform:uppercase;white-space:nowrap}
+.tx td:last-child{white-space:nowrap;color:var(--dim)}
+
+/* Close */
+.close{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,60px);align-items:center}
+.close img{display:block;width:100%;height:auto;max-width:420px;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;border-radius:18px;border:6px solid var(--panel)}
+.close h2{font-size:clamp(48px,8vw,96px)}
+@media (max-width:760px){.close{grid-template-columns:1fr}.close img{max-width:320px}}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:14px;color:var(--dim);border-top:1px solid var(--rule);padding-top:18px;margin-top:8px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;white-space:normal!important}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font:600 13px/1.6 var(--body);color:var(--dim);text-transform:none}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Sections"><div class="in"><strong>Khathu R.</strong><ul>
+<li><a href="#readings">Readings</a></li><li><a href="#critical">Critical hires</a></li><li><a href="#field-report">Field report</a></li><li><a href="#process">Process</a></li><li><a href="#future">Early careers</a></li><li><a href="#equity">Equity</a></li><li><a href="#kazii">Tech</a></li><li><a href="#career">Career</a></li><li><a href="#connect">Connect</a></li>
+</ul></div></nav>
+
+<header class="band" id="top">
+  <div class="in"><div class="unit">
+    <span class="tag"><b>IN</b>Intake</span>
+    <div class="hero">
+      <div class="hero-txt">
+        <h1>Khathu<span>Ramagoma</span></h1>
+        <p class="lede">Hi, I'm Khathu. I keep talent pipelines flowing for businesses where the wrong hire is expensive. Engineers, managers, specialists and leaders, across South Africa and well beyond it.</p>
+        <ul class="chips" aria-label="What I hire">
+          <li class="hot">Critical &amp; senior hires</li><li>Headhunting</li><li>Market mapping</li><li>Graduates &amp; interns</li><li>Employment equity</li>
+        </ul>
+      </div>
+      <figure class="portrait">
+        <img src="../khathu-smile.jpg" alt="Khathu smiling in a black jacket, hands in pockets" width="720" height="1080">
+        <figcaption><b>Talent Acquisition</b>Johannesburg · 13 countries</figcaption>
+      </figure>
+    </div>
+    <div class="schem"><svg id="schem" aria-label="A process diagram of a talent pipeline: brief, map, approach, assess, offer, onboard"></svg><span class="cap">Talent pipeline · live</span></div>
+  </div></div>
+</header>
+
+<section class="band alt" id="readings">
+  <div class="in"><div class="unit">
+    <span class="tag"><b>01</b>Readings</span>
+    <h2>The numbers on the gauges</h2>
+    <div class="readings">
+      <div class="rd hot"><b>83</b><span>Hires in 2026, as of 30 October</span><div class="meter"><i style="width:92%"></i></div></div>
+      <div class="rd"><b>13</b><span>Countries I recruit across right now</span><div class="meter"><i style="width:65%"></i></div></div>
+      <div class="rd"><b><s>90</s>44</b><span>Days to fill a role, before and after</span><div class="meter"><i style="width:49%"></i></div></div>
+      <div class="rd"><b>300+</b><span>People overseen by one leader I placed</span><div class="meter"><i style="width:80%"></i></div></div>
+      <div class="rd"><b>80+</b><span>Countries in the global matrix organisation I work in</span><div class="meter"><i style="width:85%"></i></div></div>
+      <div class="rd"><b>2</b><span>Recruitment Coordinators I lead while running my own searches</span><div class="meter"><i style="width:30%"></i></div></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="band" id="critical">
+  <div class="in"><div class="unit">
+    <span class="tag"><b>02</b>Critical hires</span>
+    <h2>The hires the business couldn't afford to miss</h2>
+    <p class="lede">Most of my work is for roles where a gap costs money every day. These are the ones I'm proudest of.</p>
+    <div class="cards">
+      <article class="card"><span class="lbl">Epiroc · Southern Africa</span><h3>Regional Business Line Manager, Parts &amp; Services</h3><p>Leads PSD, the highest-earning and most critical department in Epiroc's Southern African region, overseeing a department of more than 300 people.</p><p class="res">The region's biggest revenue line</p></article>
+      <article class="card"><span class="lbl">Epiroc · Australian entity, Africa focus</span><h3>Business Development Manager, GET</h3><p>GET is a brand-new Epiroc business line with no market share in Africa yet. This person builds the whole go-to-market approach from scratch.</p><p class="res">Starting from zero market share</p></article>
+      <article class="card"><span class="lbl">PC Chamdor · Epiroc's SA manufacturing business</span><h3>General Manager</h3><p>PC Chamdor was acquired by Epiroc and is now its manufacturing arm in South Africa. The GM runs the whole operation and all 150 people in it.</p><p class="res">150 people, one leader</p></article>
+      <article class="card"><span class="lbl">PC Chamdor · factory floor</span><h3>Production Manager</h3><p>The driving force behind everything PC Chamdor makes, overseeing 60 people on the production side and keeping the factory hitting its numbers.</p><p class="res">60 people, one production line</p><a class="more" href="#field-report">Read the field report ↓</a></article>
+      <article class="card"><span class="lbl">Epiroc · 8-month contract</span><h3>Finance Controller</h3><p>Parental-leave cover, and short contracts are a hard sell. The team planned to use a specialist finance agency. I asked for 48 hours, searched LinkedIn for contractors, consultants and people between roles, sent 10 InMails, got 7 full CVs and presented the best 5 against the agreed criteria. They interviewed all five, and the new controller started on 1 December.</p><p class="res">10 InMails, 7 replies, 5 interviews</p></article>
+      <article class="card"><span class="lbl">Quantanite · repeat mandate</span><h3>Director of Operations</h3><p>A search I ran more than once. Each director leads teams of up to 150 people on customer experience campaigns for well-known businesses in the UK and the United States.</p><p class="res">Up to 150 people per director</p></article>
+    </div>
+    <h3>Also on the list</h3>
+    <ul class="list">
+      <li><b>Sales Managers</b><span>Several</span><small>Epiroc commercial teams</small></li>
+      <li><b>Operations Managers</b><span>Multiple</span><small>Quantanite, international delivery</small></li>
+      <li><b>Call Centre Managers</b><span>Multiple</span><small>Quantanite contact centres</small></li>
+      <li><b>Contracts Manager</b><span>Accepted</span><small>Lead hire for a newly won site contract</small></li>
+      <li><b>Automation Product Specialist</b><span>Scarce skill</span><small>Mapped a tiny market and built an internal route</small></li>
+      <li><b>Artisans &amp; technicians</b><span>Volume</span><small>Millwrights, fitters, diesel mechanics and boilermakers for mine sites</small></li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="band alt" id="field-report">
+  <div class="in"><div class="unit">
+    <span class="tag"><b>03</b>Field report</span>
+    <h2>Headhunting and market mapping, start to finish</h2>
+    <p class="lede">The Production Manager at PC Chamdor, Epiroc's manufacturing business. Here's how the search actually went.</p>
+    <div class="report">
+      <ol class="steps">
+        <li><span class="n">1</span><h3>The brief</h3><p>The hiring manager was the outgoing GM, about to move to a new role in Sweden, and known for very high standards. She wanted someone who could land fast, spend their days on the floor instead of in an office, bring Epiroc's manufacturing excellence model into a newly acquired business, and do it lean. Ideally from our industry.</p></li>
+        <li><span class="n">2</span><h3>Mapping the market</h3><p>I ran a LinkedIn Talent Insights report: where the talent was, who employed them, which industries they sat in, who was open to a move and how often people changed jobs. Most equipment makers build overseas, in their home countries and China. In South Africa they mostly remanufacture used equipment. There was hardly anyone to find.</p></li>
+        <li><span class="n">3</span><h3>Advising the hiring manager</h3><p>I set up a second call and walked her through the data. My recommendation: stop hunting for our industry and hunt for the skill. Anyone who had properly delivered manufacturing excellence and lean programmes, in any sector. She agreed.</p></li>
+        <li><span class="n">4</span><h3>Headhunting</h3><p>Boolean searches on LinkedIn and PNet, side by side. InMails for the people I found on LinkedIn, phone calls for the ones on PNet. Six candidates I'd back. I opened the advert and invited all six to apply, and every one of them did.</p></li>
+        <li><span class="n">5</span><h3>Shortlist and interviews</h3><p>Eight on the shortlist: my six, plus two strong direct applicants. She picked five to interview, all five from my sourcing.</p></li>
+        <li class="win"><span class="n">6</span><h3>The hire</h3><p>She came from food manufacturing, with an industrial engineering background and real depth in manufacturing excellence and lean. The hire also moved Epiroc closer to its goal of more women in operations and leadership.</p></li>
+      </ol>
+      <aside class="side">
+        <div class="funnel" role="img" aria-label="Funnel: 6 sourced, 2 direct applicants, 8 shortlisted, 5 interviewed, 1 hired">
+          <strong>The funnel</strong>
+          <div class="fr"><span>Sourced by me</span><div class="fb"><div class="ff" style="width:75%">6</div></div></div>
+          <div class="fr"><span>Direct applicants</span><div class="fb"><div class="ff" style="width:25%">2</div></div></div>
+          <div class="fr"><span>Shortlisted</span><div class="fb"><div class="ff" style="width:100%">8</div></div></div>
+          <div class="fr"><span>Interviewed</span><div class="fb"><div class="ff" style="width:62.5%">5</div></div></div>
+          <div class="fr"><span>Hired</span><div class="fb"><div class="ff hot" style="width:12.5%">1</div></div></div>
+        </div>
+        <div class="outcome">
+          <b>The outcome</b>
+          <ul>
+            <li>More than 8 months in and performing extremely well.</li>
+            <li>Recommended by the outgoing GM as a future General Manager.</li>
+            <li>A woman in operational leadership, supporting the company's equity goals.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div></div>
+</section>
+
+<section class="band" id="process">
+  <div class="in"><div class="unit">
+    <span class="tag"><b>04</b>Process</span>
+    <h2>Full-cycle, from need to first day</h2>
+    <ol class="proc">
+      <li><h3>Plan with the business</h3><p>Workforce needs agreed with hiring managers, plus honest advice on which profiles are scarce and what they'll cost.</p></li>
+      <li><h3>Map and headhunt</h3><p>Market mapping, Talent Insights, Boolean searches on LinkedIn Recruiter and PNet, and direct approaches to people who aren't looking.</p></li>
+      <li><h3>Screen properly</h3><p>CV review, phone screens and competency-based interviews, with Criteria and Predictive Index assessments where they help.</p></li>
+      <li><h3>Run the process</h3><p>Interviews coordinated, the ATS kept clean in SAP SuccessFactors or BambooHR, and every stage visible in my trackers.</p></li>
+      <li><h3>Negotiate and close</h3><p>Offers, counter-offers and notice periods handled end to end. My law degree helps when the terms get technical.</p></li>
+      <li><h3>Onboard well</h3><p>Background checks done before the offer goes out, and a smooth handover into the first day.</p></li>
+    </ol>
+    <div class="split">
+      <div style="display:grid;gap:16px">
+        <h3>Faster without cutting corners</h3>
+        <p>I turn ATS exports into trackers and dashboards that flag ageing roles, stuck candidates and shaky offers early. That's how average time to fill came down from about 90 days to about 44.</p>
+      </div>
+      <div class="ttf" role="img" aria-label="Average time to fill: about 90 days at baseline, about 44 days in Q3 to Q4 2025">
+        <strong>Average time to fill</strong>
+        <div class="row"><span>Baseline</span><div class="bar"><div class="fill b1">~90 days</div></div></div>
+        <div class="row"><span>Q3–Q4 2025</span><div class="bar"><div class="fill b2">~44</div></div></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="band alt" id="future">
+  <div class="in"><div class="unit">
+    <span class="tag"><b>05</b>Early careers</span>
+    <div class="split">
+      <div style="display:grid;gap:20px">
+        <h2>Building the next generation of talent</h2>
+        <p class="lede">A healthy pipeline isn't only senior hires. I recruit graduates and interns too, and I like being the person who gets someone their first real job.</p>
+      </div>
+      <ul class="ticks">
+        <li><span><b>Graduates and interns.</b> Recruiting early-career talent and setting them up to grow into the business.</span></li>
+        <li><span><b>Universities and job fairs.</b> Representing the employer brand on campus and at careers fairs, and building relationships with institutions.</span></li>
+        <li><span><b>Recruitment agencies.</b> Managing agency partners when they add value, and knowing when direct sourcing will be faster and better.</span></li>
+        <li><span><b>Talent pools.</b> I cleaned a regional pool from 120 profiles to 79 people who are qualified and actually answer the phone, so the next search starts with a shortlist.</span></li>
+      </ul>
+    </div>
+  </div></div>
+</section>
+
+<section class="band" id="equity">
+  <div class="in"><div class="unit">
+    <span class="tag"><b>06</b>Equity &amp; compliance</span>
+    <div class="split">
+      <div style="display:grid;gap:20px">
+        <h2>Fair, compliant and built for diversity</h2>
+        <p class="lede">I hire with employment equity and gender targets in mind from the first conversation, not as a box to tick at the end.</p>
+      </div>
+      <ul class="ticks">
+        <li><span><b>Women in operations.</b> My Production Manager hire put a woman into a senior operational role, and she's now in line for General Manager.</span></li>
+        <li><span><b>Employment equity.</b> Shortlists built with the business's employment equity plan in view.</span></li>
+        <li><span><b>Law-backed compliance.</b> A BCom in Law with an HR major means labour law, contracts and POPIA are familiar ground.</span></li>
+        <li><span><b>Clean checks.</b> Qualifications and backgrounds verified through Dots Africa and MIE before offers go out.</span></li>
+      </ul>
+    </div>
+  </div></div>
+</section>
+
+<section class="band alt" id="kazii">
+  <div class="in"><div class="unit">
+    <span class="tag"><b>07</b>Tech</span>
+    <div class="split">
+      <div style="display:grid;gap:18px">
+        <h2>My passion project: an intelligent job&#8209;matching platform</h2>
+        <p class="lede">Kazii is an automated, AI-driven job-matching platform. It finds live jobs, works out which candidates fit them, tailors each CV to the role and handles the application on the candidate's behalf automatically. The focus is quality, not volume. Kazii only goes after jobs where the match is strong.</p>
+        <p>Where recruitment meets technology is the part of this work that excites me most. I build Kazii in my own time, and it's how I stay sharp on recruitment tech. My day job always comes first.</p>
+      </div>
+      <article class="card"><span class="lbl">Side project · Kazii Technologies</span><h3>Kazii</h3>
+        <p class="live"><i></i>In testing · 130 users</p>
+        <ol class="flowlist">
+          <li><b>Collect</b><span>Headless browsers pull live vacancies from South Africa's biggest job boards.</span></li>
+          <li><b>Match</b><span>Vector embeddings score every job against every profile by meaning. Only high matches make the cut.</span></li>
+          <li><b>Tailor</b><span>A four-stage AI pipeline rewrites the CV for each role.</span></li>
+          <li><b>Apply</b><span>Handles the application on the candidate's behalf automatically.</span></li>
+        </ol>
+      </article>
+    </div>
+    <ul class="pills tech" aria-label="Tech stack"><li>TypeScript</li><li>Node.js</li><li>PostgreSQL on Supabase</li><li>pgvector embeddings</li><li>BullMQ job queues</li><li>Playwright automation</li><li>Browserless</li><li>AI CV optimisation</li><li>Railway deployment</li></ul>
+  </div></div>
+</section>
+
+<section class="band" id="career">
+  <div class="in"><div class="unit">
+    <span class="tag"><b>08</b>Career</span>
+    <h2>Where I've worked</h2>
+    <div class="scroll">
+      <table class="tx stack">
+        <thead><tr><th>Company</th><th>Role</th><th>Dates</th></tr></thead>
+        <tbody>
+          <tr><td>Epiroc</td><td>Regional Talent Acquisition Specialist, Regional Centre of Excellence for Sub-Saharan Africa</td><td>Dec 2024 – now</td></tr>
+          <tr><td>Quantanite</td><td>Talent Acquisition / Recruitment Partner, hiring for South Africa, the UK and India</td><td>Dec 2023 – Nov 2024</td></tr>
+          <tr><td>Duvha Foundry</td><td>Human Capital Officer (promoted)</td><td>Jan 2022 – Nov 2023</td></tr>
+          <tr><td>Duvha Foundry</td><td>HR Administrator</td><td>Mar 2021 – Dec 2021</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="split">
+      <div style="display:grid;gap:10px"><h3>Qualifications</h3><p>BCom in Law, HR major (Eduvos, NQF 7) · HR Management Certificate (Unicollege) · Strategic Talent Acquisition, AIHR Academy, in progress</p></div>
+      <div style="display:grid;gap:10px"><h3>Toolkit</h3><ul class="pills"><li>LinkedIn Recruiter</li><li>LinkedIn Talent Insights</li><li>SAP SuccessFactors</li><li>BambooHR</li><li>PNet</li><li>Criteria Corp</li><li>Predictive Index</li><li>Dots Africa</li></ul></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="band alt" id="connect">
+  <div class="in"><div class="unit">
+    <span class="tag"><b>OUT</b>Output</span>
+    <div class="close">
+      <img src="../khathu-arms.jpg" alt="Khathu with arms crossed against a dark blue backdrop" width="1000" height="1500">
+      <div style="display:grid;gap:20px">
+        <h2>Let's keep it flowing.</h2>
+        <p class="lede">If you need someone who can fill critical roles, build the early-career pipeline and do it all fairly and fast, I'd love to talk.</p>
+        <p class="dim">Based in Johannesburg, South Africa.</p>
+      </div>
+    </div>
+    <div class="foot"><span>Khathutshelo Thalukanyo Ramagoma</span><span>Talent Acquisition</span></div>
+  </div></div>
+</section>
+
+<script>
+{
+  const s=document.getElementById('schem');
+  const names=['Brief','Map','Approach','Assess','Offer','Onboard'];
+  const draw=()=>{
+    const W=s.clientWidth,H=s.clientHeight,v=W<600;
+    const flow='var(--flow)',flame='var(--flame)',ink='var(--ink)',panel='var(--panel)',rule='var(--rule)';
+    const n=names.length;let h='';
+    const pts=names.map((_,i)=>v?[W*0.3,40+i*((H-80)/(n-1))]:[60+i*((W-120)/(n-1)),H*0.52]);
+    const [x0,y0]=pts[0],[x1,y1]=pts[n-1];
+    h+=`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" style="stroke:${rule}" stroke-width="16" stroke-linecap="round"/>`;
+    h+=`<line class="pipe" x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" style="stroke:${flow}" stroke-width="6" stroke-dasharray="20 20" stroke-linecap="round"/>`;
+    pts.forEach(([x,y],i)=>{
+      const last=i===n-1,r=v?18:22;
+      h+=`<circle cx="${x}" cy="${y}" r="${r+6}" style="fill:${panel};stroke:${last?flame:flow}" stroke-width="4"/>`;
+      h+=`<circle cx="${x}" cy="${y}" r="${r-6}" style="fill:${last?flame:flow}"/>`;
+      if(v){h+=`<text x="${x+40}" y="${y+6}" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="20" style="fill:${ink}">${names[i].toUpperCase()}</text>`}
+      else{h+=`<text x="${x}" y="${y+(i%2?-44:58)}" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="${W<900?17:20}" style="fill:${ink}">${names[i].toUpperCase()}</text>`}
+    });
+    s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=h;
+  };
+  const ro=new ResizeObserver(draw);ro.observe(s);
+
+  const links=[...document.querySelectorAll('.nav a')];
+  const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}}},{rootMargin:'-45% 0px -50% 0px'});
+  links.forEach(l=>{const t=document.querySelector(l.getAttribute('href'));if(t)io.observe(t)});
+
+  new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+  for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}
+}
+</script>
+</body>
+</html>
